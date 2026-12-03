@@ -1,5 +1,5 @@
-// Saray Bahçeleri · çevrimdışı önbellek (sürüm 202612031307)
-const C='sb-202612031307', ASSETS=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','app.bin?v=202612031307'];
+// Saray Bahçeleri · çevrimdışı önbellek (sürüm 202612031314)
+const C='sb-202612031314', ASSETS=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','app.bin?v=202612031314'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x.startsWith('sb-')).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request; if(r.method!=='GET')return; const u=new URL(r.url);
