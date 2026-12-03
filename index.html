@@ -32,6 +32,7 @@
 </head>
 <body>
 <style id="kapi-css">
+#kapi:not(.ac),#kapi:not(.ac) *{animation-play-state:paused!important}
 #kapi{position:fixed;inset:0;z-index:99999;pointer-events:none;animation:kpSon .3s ease 1.85s forwards}
 #kapi .kp{position:absolute;top:0;bottom:0;width:50.5%;background:#1e5b3a;display:flex;align-items:center;overflow:hidden}
 #kapi .kl{left:0;justify-content:flex-end;animation:kpL 1.1s cubic-bezier(.7,0,.2,1) .65s forwards}
@@ -62,12 +63,12 @@
 </form></div>
 <script>
 (function(){
-  var IT=310000, KEY='sb-anahtar', V='202612031022';
+  var IT=310000, KEY='sb-anahtar', V='202612031026';
   if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
   var $=function(i){return document.getElementById(i)};
   var bin=null;
-  function veri(){ if(bin) return Promise.resolve(bin); return fetch('app.bin').then(function(r){ if(!r.ok) throw new Error('indir'); return r.arrayBuffer() }).then(function(b){ bin=new Uint8Array(b); return bin }); }
+  function veri(){ if(bin) return Promise.resolve(bin); return fetch('app.bin?v='+V).then(function(r){ if(!r.ok) throw new Error('indir'); return r.arrayBuffer() }).then(function(b){ bin=new Uint8Array(b); return bin }); }
   function ac(raw){ // raw: 32 bayt anahtar
     return veri().then(function(b){
       return crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']).then(function(k){ return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(16,28)},k,b.slice(28)) });
@@ -86,9 +87,9 @@
   function b64(u){var s='';u=new Uint8Array(u);for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)}
   function u8(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
   var kapi=$('kapi'), kayit=null; try{kayit=localStorage.getItem(KEY)}catch(e){}
-  if(kayit&&kapi){kapi.classList.add('dur')}else{setTimeout(function(){kapi&&kapi.remove()},2400)}
+  if(kayit&&kapi){kapi.classList.add('dur')}else if(kapi){kapi.classList.add('ac');setTimeout(function(){kapi.remove()},2400)}
   if(kayit){ $('d').textContent='Açılıyor…'; $('f').style.visibility='hidden';
-    ac(u8(kayit)).catch(function(){ try{localStorage.removeItem(KEY)}catch(e){} if(kapi){kapi.classList.remove('dur'); setTimeout(function(){kapi.remove()},2400)} $('f').style.visibility=''; $('d').textContent='Program güncellendi ya da şifre değişti; şifreyi yeniden girin.'; }); }
+    ac(u8(kayit)).catch(function(){ try{localStorage.removeItem(KEY)}catch(e){} if(kapi){kapi.classList.remove('dur'); kapi.classList.add('ac'); setTimeout(function(){kapi.remove()},2400)} $('f').style.visibility=''; $('d').textContent='Program güncellendi ya da şifre değişti; şifreyi yeniden girin.'; }); }
   $('f').addEventListener('submit',function(ev){ ev.preventDefault(); var pw=$('p').value; if(!pw) return;
     var hat=$('r').checked; $('b').disabled=true; $('e').textContent=''; $('b').textContent='Açılıyor…';
     turet(pw).then(function(raw){ try{sessionStorage.setItem('sb-kapi','gec')}catch(e){} return ac(raw).then(function(){ if(hat){ try{localStorage.setItem(KEY,b64(raw))}catch(e){} } }) })
