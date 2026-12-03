@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Saray Bahçeleri Bakım</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Saray Bahçeleri">
+<meta name="theme-color" content="#1e5b3a">
+<meta name="robots" content="noindex,nofollow">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+  html,body{margin:0;height:100%;background:#f4f6f2;color:#1d2a22;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  .w{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+  .k{width:100%;max-width:360px;display:flex;flex-direction:column;gap:14px;text-align:center}
+  .k img{width:84px;height:84px;border-radius:20px;margin:0 auto 4px}
+  h1{font-size:22px;margin:0}
+  p{margin:0;color:#5d6b62;font-size:15px}
+  input[type=password]{font:inherit;font-size:17px;padding:13px 14px;border-radius:12px;border:1px solid #cfd8d0;background:#fff;outline:none;text-align:center}
+  input[type=password]:focus{border-color:#1e5b3a;box-shadow:0 0 0 3px rgba(30,91,58,.15)}
+  label{display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;color:#3d4a42}
+  label input{width:20px;height:20px;accent-color:#1e5b3a}
+  button{font:inherit;font-size:17px;font-weight:600;padding:13px;border:0;border-radius:12px;background:#1e5b3a;color:#fff;cursor:pointer}
+  button:disabled{opacity:.6}
+  .e{color:#b3261e;font-size:14px;min-height:20px}
+  @media (prefers-color-scheme:dark){html,body{background:#111814;color:#e6ece7}p{color:#9fb0a5}input[type=password]{background:#1b241e;border-color:#33443a;color:#e6ece7}label{color:#c7d3cb}}
+</style>
+</head>
+<body>
+<div class="w" id="w"><form class="k" id="f" autocomplete="on">
+  <img src="icon-192.png" alt="">
+  <h1>Saray Bahçeleri Bakım</h1>
+  <p id="d">Programı açmak için şifreyi girin.</p>
+  <input type="password" id="p" placeholder="Şifre" autocomplete="current-password" required>
+  <label><input type="checkbox" id="r" checked> Bu cihazda hatırla</label>
+  <button id="b" type="submit">Aç</button>
+  <div class="e" id="e"></div>
+</form></div>
+<script>
+(function(){
+  var IT=310000, KEY='sb-anahtar', V='202612030954';
+  if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+  var $=function(i){return document.getElementById(i)};
+  var bin=null;
+  function veri(){ if(bin) return Promise.resolve(bin); return fetch('app.bin').then(function(r){ if(!r.ok) throw new Error('indir'); return r.arrayBuffer() }).then(function(b){ bin=new Uint8Array(b); return bin }); }
+  function ac(raw){ // raw: 32 bayt anahtar
+    return veri().then(function(b){
+      return crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']).then(function(k){ return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(16,28)},k,b.slice(28)) });
+    }).then(function(gz){
+      return new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+    }).then(function(html){
+      window.SB_SURUM=V; document.open(); document.write(html); document.close();
+    });
+  }
+  function turet(pw){
+    return veri().then(function(b){
+      return crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']).then(function(k){
+        return crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:b.slice(0,16),iterations:IT},k,256) });
+    });
+  }
+  function b64(u){var s='';u=new Uint8Array(u);for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)}
+  function u8(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+  var kayit=null; try{kayit=localStorage.getItem(KEY)}catch(e){}
+  if(kayit){ $('d').textContent='Açılıyor…'; $('f').style.visibility='hidden';
+    ac(u8(kayit)).catch(function(){ try{localStorage.removeItem(KEY)}catch(e){} $('f').style.visibility=''; $('d').textContent='Program güncellendi ya da şifre değişti; şifreyi yeniden girin.'; }); }
+  $('f').addEventListener('submit',function(ev){ ev.preventDefault(); var pw=$('p').value; if(!pw) return;
+    var hat=$('r').checked; $('b').disabled=true; $('e').textContent=''; $('b').textContent='Açılıyor…';
+    turet(pw).then(function(raw){ return ac(raw).then(function(){ if(hat){ try{localStorage.setItem(KEY,b64(raw))}catch(e){} } }) })
+    .catch(function(err){ $('b').disabled=false; $('b').textContent='Aç';
+      $('e').textContent = err && err.message==='indir' ? 'Program dosyası indirilemedi. İlk açılışta internet gerekir.' : (typeof DecompressionStream==='undefined' ? 'Bu tarayıcı çok eski; iOS 16.4 ya da üstü gerekir.' : 'Şifre yanlış.'); });
+  });
+})();
+</script>
+</body>
+</html>
