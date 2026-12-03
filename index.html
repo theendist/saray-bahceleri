@@ -14,71 +14,83 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <style>
-  html,body{margin:0;height:100%;background:#f4f6f2;color:#1d2a22;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-  .w{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
-  .k{width:100%;max-width:360px;display:flex;flex-direction:column;gap:14px;text-align:center}
-  .k img{width:84px;height:84px;border-radius:20px;margin:0 auto 4px}
-  h1{font-size:22px;margin:0}
-  p{margin:0;color:#5d6b62;font-size:15px}
-  input[type=password]{font:inherit;font-size:17px;padding:13px 14px;border-radius:12px;border:1px solid #cfd8d0;background:#fff;outline:none;text-align:center}
-  input[type=password]:focus{border-color:#1e5b3a;box-shadow:0 0 0 3px rgba(30,91,58,.15)}
-  label{display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;color:#3d4a42}
-  label input{width:20px;height:20px;accent-color:#1e5b3a}
-  button{font:inherit;font-size:17px;font-weight:600;padding:13px;border:0;border-radius:12px;background:#1e5b3a;color:#fff;cursor:pointer}
-  button:disabled{opacity:.6}
-  .e{color:#b3261e;font-size:14px;min-height:20px}
-  @media (prefers-color-scheme:dark){html,body{background:#111814;color:#e6ece7}p{color:#9fb0a5}input[type=password]{background:#1b241e;border-color:#33443a;color:#e6ece7}label{color:#c7d3cb}}
+html,body{margin:0;height:100%;background:#173a2a;font:16px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+#kapi{position:fixed;inset:0;background:#173a2a}
+.f{position:fixed;left:50%;bottom:calc(9vh + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(300px,80vw);display:flex;flex-direction:column;gap:10px;opacity:0;pointer-events:none;transition:opacity .45s ease,transform .45s ease}
+.f.on{opacity:1;pointer-events:auto}
+.f input[type=password]{font:inherit;font-size:17px;padding:13px 14px;border-radius:12px;border:1px solid rgba(201,169,97,.45);background:rgba(239,230,210,.08);color:#efe6d2;outline:none;text-align:center}
+.f input[type=password]::placeholder{color:#a9bfae}
+.f input[type=password]:focus{border-color:#c9a961}
+.f label{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;color:#cfe0d3}
+.f label input{width:18px;height:18px;accent-color:#c9a961}
+.f button{font:inherit;font-size:17px;font-weight:600;padding:13px;border:0;border-radius:12px;background:#c9a961;color:#173a2a;cursor:pointer}
+.f button:disabled{opacity:.6}
+.f .e{color:#f2a99f;font-size:14px;min-height:20px;text-align:center}
 </style>
 </head>
 <body>
-<style id="kapi-css">
-#kapi{position:fixed;inset:0;z-index:99999;pointer-events:none;background:#efe6d2;overflow:hidden}
-#kapi:not(.ac),#kapi:not(.ac) *{animation-play-state:paused!important}
-#kapi .ks{position:absolute;left:50%;top:50%;width:234px;height:454px;transform:translate(-50%,-50%) scale(var(--s,1.8))}
-#kapi .kb{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-#kapi .kg{position:absolute;inset:0;animation:kpG 1.6s cubic-bezier(.2,.7,.2,1) 1.25s both}
-#kapi .kf{position:absolute;inset:0;transform-origin:117px 290px;animation:kpF 1.3s cubic-bezier(.6,0,.3,1) 1.3s forwards}
-#kapi .kd{position:absolute;left:57px;top:160px;width:120px;height:280px;perspective:700px}
-#kapi .kl,#kapi .kr{position:absolute;top:0;width:50%;height:100%}
-#kapi .kl{left:0;transform-origin:left center;animation:kpL 1.3s cubic-bezier(.6,0,.2,1) .2s forwards}
-#kapi .kr{right:0;transform-origin:right center;animation:kpR 1.3s cubic-bezier(.6,0,.2,1) .2s forwards}
-#kapi .kt{position:absolute;left:0;right:0;top:64px;display:flex;flex-direction:column;align-items:center;gap:5px;opacity:0;animation:kpT .7s ease 2.1s forwards}
-#kapi .kt b{font:500 25px/1.1 "Cormorant Garamond",Georgia,serif;color:#1e4d36}
-#kapi .kt span{font:500 9.5px/1 Inter,-apple-system,sans-serif;letter-spacing:.3em;color:#a8862e}
-#kapi.son{animation:kpS .45s ease forwards}
-#kapi.dur,#kapi.dur *{animation:none!important}
-@keyframes kpL{to{transform:rotateY(-112deg)}}
-@keyframes kpR{to{transform:rotateY(112deg)}}
-@keyframes kpF{to{transform:scale(3.4);opacity:0}}
-@keyframes kpG{from{transform:scale(1.35)}to{transform:scale(1)}}
-@keyframes kpT{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@keyframes kpS{to{opacity:0;visibility:hidden}}
-@media (prefers-reduced-motion:reduce){#kapi .kl,#kapi .kr,#kapi .kf,#kapi .kg{animation-duration:.01s!important;animation-delay:0s!important}#kapi .kt{animation-delay:.1s!important}}
-</style>
-<div id="kapi" aria-hidden="true"><div class="ks"><div class="kg"><svg class="kb" viewBox="0 0 234 454" preserveAspectRatio="none"><rect width="234" height="454" fill="#f6f1e4"/><g fill="#e7dcc2"><rect x="20" y="236" width="194" height="34"/><rect x="92" y="222" width="50" height="14"/><path d="M98 222a19 19 0 0 1 38 0z"/><rect x="115" y="190" width="4" height="14"/></g><g fill="#d6c7a3"><rect x="26" y="244" width="6" height="18" rx="3"/><rect x="42" y="244" width="6" height="18" rx="3"/><rect x="58" y="244" width="6" height="18" rx="3"/><rect x="74" y="244" width="6" height="18" rx="3"/><rect x="90" y="244" width="6" height="18" rx="3"/><rect x="106" y="244" width="6" height="18" rx="3"/><rect x="122" y="244" width="6" height="18" rx="3"/><rect x="138" y="244" width="6" height="18" rx="3"/><rect x="154" y="244" width="6" height="18" rx="3"/><rect x="170" y="244" width="6" height="18" rx="3"/><rect x="186" y="244" width="6" height="18" rx="3"/><rect x="202" y="244" width="6" height="18" rx="3"/></g><rect y="270" width="234" height="184" fill="#cfdcbf"/><path d="M100 270h34l60 184H40z" fill="#efe6d0"/><g fill="#2d5a3d"><ellipse cx="26" cy="250" rx="9" ry="44"/><ellipse cx="50" cy="258" rx="8" ry="38"/><ellipse cx="208" cy="250" rx="9" ry="44"/><ellipse cx="184" cy="258" rx="8" ry="38"/><ellipse cx="14" cy="330" rx="13" ry="62"/><ellipse cx="220" cy="330" rx="13" ry="62"/></g><ellipse cx="117" cy="330" rx="40" ry="11" fill="#c9a961"/><ellipse cx="117" cy="328" rx="35" ry="8" fill="#a7cdd3"/><rect x="114" y="300" width="6" height="26" fill="#c9a961"/><path d="M117 296c-10 8-14 18-16 30M117 296c10 8 14 18 16 30" stroke="#a7cdd3" stroke-width="2" fill="none"/><g fill="#c0473d"><circle cx="60" cy="300" r="3"/><circle cx="72" cy="300" r="3"/><circle cx="84" cy="300" r="3"/><circle cx="150" cy="300" r="3"/><circle cx="162" cy="300" r="3"/><circle cx="174" cy="300" r="3"/></g><g fill="#e0b13e"><circle cx="66" cy="306" r="2.5"/><circle cx="78" cy="306" r="2.5"/><circle cx="156" cy="306" r="2.5"/><circle cx="168" cy="306" r="2.5"/></g></svg></div><div class="kt"><svg width="36" height="20" viewBox="0 0 36 20"><path d="M2 10h10M24 10h10" stroke="#c9a961" stroke-width="1.5"/><path d="M18 3l5 7-5 7-5-7z" fill="#c9a961"/></svg><b>Saray Bahçeleri</b><span>BAKIM · 2027</span></div><div class="kf"><div class="kd"><div class="kl"><svg viewBox="0 0 60 280" width="100%" height="100%" preserveAspectRatio="none"><rect width="60" height="280" fill="#1e4d36"/><g ><rect x="8" y="70" width="44" height="80" fill="none" stroke="#c9a961" stroke-width="2"/><rect x="13" y="75" width="34" height="70" fill="none" stroke="#c9a961" stroke-width=".8"/><circle cx="30" cy="110" r="10" fill="none" stroke="#c9a961" stroke-width="1.5"/><path d="M30 101l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6-4.5-4 6-1z" fill="#c9a961"/><rect x="8" y="164" width="44" height="96" fill="none" stroke="#c9a961" stroke-width="2"/><path d="M30 176c-12 14-12 30 0 44 12-14 12-30 0-44z" fill="none" stroke="#c9a961" stroke-width="1.3"/><circle cx="30" cy="232" r="3" fill="#c9a961"/><circle cx="54" cy="160" r="3.2" fill="#c9a961"/></g><rect x="58" width="2" height="280" fill="#0f2c1e"/></svg></div><div class="kr"><svg viewBox="0 0 60 280" width="100%" height="100%" preserveAspectRatio="none"><rect width="60" height="280" fill="#1e4d36"/><g transform="scale(-1,1) translate(-60,0)"><rect x="8" y="70" width="44" height="80" fill="none" stroke="#c9a961" stroke-width="2"/><rect x="13" y="75" width="34" height="70" fill="none" stroke="#c9a961" stroke-width=".8"/><circle cx="30" cy="110" r="10" fill="none" stroke="#c9a961" stroke-width="1.5"/><path d="M30 101l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6-4.5-4 6-1z" fill="#c9a961"/><rect x="8" y="164" width="44" height="96" fill="none" stroke="#c9a961" stroke-width="2"/><path d="M30 176c-12 14-12 30 0 44 12-14 12-30 0-44z" fill="none" stroke="#c9a961" stroke-width="1.3"/><circle cx="30" cy="232" r="3" fill="#c9a961"/><circle cx="54" cy="160" r="3.2" fill="#c9a961"/></g><rect x="0" width="2" height="280" fill="#0f2c1e"/></svg></div></div><svg class="kb" viewBox="0 0 234 454"><path fill-rule="evenodd" fill="#efe6d2" d="M-400 -400H634V854H-400Z M57 420V220a60 60 0 0 1 120 0V420Z"/><path d="M45 420V220a72 72 0 0 1 144 0V420" fill="none" stroke="#c9a961" stroke-width="3"/><path d="M51 420V220a66 66 0 0 1 132 0V420" fill="none" stroke="#c9a961" stroke-width="1"/><rect x="18" y="140" width="22" height="300" fill="#e2d6bb"/><rect x="194" y="140" width="22" height="300" fill="#e2d6bb"/><rect x="-400" y="120" width="1034" height="12" fill="#c9a961"/><rect x="20" y="104" width="194" height="16" fill="#e2d6bb"/><path d="M117 50l18 26h-36z" fill="#c9a961"/><circle cx="117" cy="88" r="13" fill="#1e4d36" stroke="#c9a961" stroke-width="2.5"/><path d="M117 80l2.4 5 5.4.6-4 3.6 1.2 5.3-5-2.8-5 2.8 1.2-5.3-4-3.6 5.4-.6z" fill="#c9a961"/><path d="M30 104v-18a7 7 0 0 1 14 0v18" fill="#e2d6bb" stroke="#c9a961" stroke-width="1.2"/><path d="M60 104v-18a7 7 0 0 1 14 0v18" fill="#e2d6bb" stroke="#c9a961" stroke-width="1.2"/><path d="M174 104v-18a7 7 0 0 1 14 0v18" fill="#e2d6bb" stroke="#c9a961" stroke-width="1.2"/><path d="M204 104v-18a7 7 0 0 1 14 0v18" fill="#e2d6bb" stroke="#c9a961" stroke-width="1.2"/><rect x="-400" y="440" width="1034" height="414" fill="#d6c7a3"/></svg></div></div></div>
-<div class="w" id="w"><form class="k" id="f" autocomplete="on">
-  <img src="icon-192.png" alt="">
-  <h1>Saray Bahçeleri Bakım</h1>
-  <p id="d">Programı açmak için şifreyi girin.</p>
-  <input type="password" id="p" placeholder="Şifre" autocomplete="current-password" required>
+<div id="kapi" aria-hidden="true"></div>
+<form class="f" id="f" autocomplete="on">
+  <input type="password" id="p" placeholder="Şifre" autocomplete="current-password" aria-label="Şifre" required>
   <label><input type="checkbox" id="r" checked> Bu cihazda hatırla</label>
   <button id="b" type="submit">Aç</button>
   <div class="e" id="e"></div>
-</form></div>
+</form>
 <script>
+window.Gravur=function(host){
+var MSG=['Kalemler yükleniyor','Ağaç rölöveleri açılıyor','Haritalar hazırlanıyor','Hakediş verileri okunuyor','Hazır'];
+function D(d,a,b,ek){return '<path class="dw" pathLength="1" data-a="'+a+'" data-b="'+b+'" d="'+d+'" '+(ek||'')+'/>'}
+function servi(x,yb,h,a,b){return D('M'+x+' '+yb+'C'+(x-h*.11)+' '+(yb-h*.4)+' '+(x-h*.06)+' '+(yb-h*.8)+' '+x+' '+(yb-h)+'C'+(x+h*.06)+' '+(yb-h*.8)+' '+(x+h*.11)+' '+(yb-h*.4)+' '+x+' '+yb+'Z',a,b,'fill="#244f3a" data-f="1"')}
+var s='<svg viewBox="0 0 234 454" preserveAspectRatio="xMidYMid meet" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible" aria-hidden="true">';
+s+='<text class="yz" data-a="0" data-b=".18" x="117" y="92" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="25" font-weight="500" fill="#efe6d2">Saray Bahçeleri</text>';
+s+='<text class="yz" data-a=".04" data-b=".22" x="117" y="108" text-anchor="middle" font-size="7.5" letter-spacing="2.6" fill="#c9a961" font-family="Inter,-apple-system,sans-serif">BAKIM · 2027</text>';
+s+='<g fill="none" stroke="#c9a961" stroke-width=".9" stroke-linecap="round">';
+s+=D('M-500 205H734',0,.14);
+s+=D('M52 205V180H95V166H139V180H182V205',.04,.26)+D('M103 166a14 14 0 0 1 28 0M117 152v-7',.12,.28);
+for(var x=58;x<=176;x+=8){if(x<95||x>139){var o=(x-58)/118*.13;s+=D('M'+x+' 187v12',.17+o,.31+o)}}
+s+=D('M110 205L-20 680M124 205L254 680',.08,.36);
+s+=D('M104 222H52L28 262H96ZM130 222H182L206 262H138Z',.22,.44)+D('M92 282H22L-10 360H82ZM142 282H212L244 360H152Z',.26,.48);
+s+=D('M62 242q12-10 24 0t24 0M148 242q12-10 24 0t-24 0M40 320q16-14 32 0M162 320q16-14 32 0',.4,.58);
+s+=D('M91 300a26 7 0 1 0 52 0a26 7 0 1 0-52 0M99 300a18 4 0 1 0 36 0a18 4 0 1 0-36 0',.36,.54)+D('M117 296v-28M117 270q-14 6-18 26M117 270q14 6 18 26',.48,.64);
+[[50,240,52],[30,270,78],[10,330,112],[-12,400,150]].forEach(function(v,i){s+=servi(v[0],v[1],v[2],.3+i*.07,.52+i*.07)+servi(234-v[0],v[1],v[2],.32+i*.07,.54+i*.07)});
+s+='</g><g id="gvBar" transform="translate(47 410)"><rect width="140" height="2" rx="1" fill="rgba(239,230,210,.18)"/><rect class="gvb" width="0" height="2" rx="1" fill="#c9a961"/>';
+s+='<text class="gvm" y="16" font-size="8.5" fill="#a9bfae" font-family="Inter,-apple-system,sans-serif">'+MSG[0]+'</text><text class="gvp" x="140" y="16" font-size="8.5" fill="#a9bfae" text-anchor="end" font-family="Inter,-apple-system,sans-serif">0%</text></g></svg>';
+host.insertAdjacentHTML('beforeend',s);
+var dw=[].slice.call(host.querySelectorAll('.dw')),yz=[].slice.call(host.querySelectorAll('.yz')),bar=host.querySelector('.gvb'),pc=host.querySelector('.gvp'),ms=host.querySelector('.gvm'),bg=host.querySelector('#gvBar'),ozel=null;
+dw.forEach(function(e){e.style.strokeDasharray=1;e.style.strokeDashoffset=1;if(e.getAttribute('data-f'))e.style.fillOpacity=0});
+function cl(p,a,b){return Math.max(0,Math.min(1,(p-a)/(b-a)))}
+var api={
+ ciz:function(p){dw.forEach(function(e){var a=+e.getAttribute('data-a'),b=+e.getAttribute('data-b');e.style.strokeDashoffset=1-cl(p,a,b);if(e.getAttribute('data-f'))e.style.fillOpacity=cl(p,b-.05,b+.18)});yz.forEach(function(e){e.style.opacity=cl(p,+e.getAttribute('data-a'),+e.getAttribute('data-b'))})},
+ bar:function(p){bar.setAttribute('width',140*Math.max(0,Math.min(1,p)));pc.textContent=Math.round(Math.max(0,Math.min(1,p))*100)+'%';ms.textContent=ozel||MSG[Math.min(4,Math.floor(p*4.2))]},
+ p:function(p){api.ciz(p/0.8);api.bar(p)},
+ msg:function(t){ozel=t;if(t)ms.textContent=t},
+ barGoster:function(v){bg.style.opacity=v?1:0;bg.style.transition='opacity .3s'}
+};
+return api};
+
 (function(){
-  var IT=310000, KEY='sb-anahtar', V='202612031032';
+  var IT=310000, KEY='sb-anahtar', V='202612031044';
   if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
   var $=function(i){return document.getElementById(i)};
+  var G=Gravur($('kapi')), cizP=0, hedefCiz=0, barP=0;
+  (function ciz(){ if(cizP<hedefCiz){cizP=Math.min(hedefCiz,cizP+0.012);G.ciz(cizP)} requestAnimationFrame(ciz) })();
+  function ilerle(p,m){barP=Math.max(barP,p);G.bar(barP);if(m)G.msg(m)}
   var bin=null;
-  function veri(){ if(bin) return Promise.resolve(bin); return fetch('app.bin?v='+V).then(function(r){ if(!r.ok) throw new Error('indir'); return r.arrayBuffer() }).then(function(b){ bin=new Uint8Array(b); return bin }); }
-  function ac(raw){ // raw: 32 bayt anahtar
-    return veri().then(function(b){
+  function veri(){ if(bin) return Promise.resolve(bin);
+    return fetch('app.bin?v='+V).then(function(r){ if(!r.ok) throw new Error('indir');
+      var top=+r.headers.get('content-length')||0; if(!r.body||!top) return r.arrayBuffer();
+      var rd=r.body.getReader(), par=[], al=0;
+      return (function oku(){ return rd.read().then(function(x){ if(x.done){var u=new Uint8Array(al),o=0;par.forEach(function(c){u.set(c,o);o+=c.length});return u.buffer}
+        par.push(x.value); al+=x.value.length; ilerle(.08+.62*al/top,'Program indiriliyor'); return oku() }) })();
+    }).then(function(b){ bin=new Uint8Array(b); return bin }); }
+  function ac(raw){
+    return veri().then(function(b){ ilerle(.74,'Şifre çözülüyor');
       return crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']).then(function(k){ return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(16,28)},k,b.slice(28)) });
-    }).then(function(gz){
+    }).then(function(gz){ ilerle(.8,'Hazırlanıyor');
       return new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
     }).then(function(html){
+      try{sessionStorage.setItem('sb-kapi-p',String(Math.max(barP,.84)))}catch(e){}
       window.SB_SURUM=V; document.open(); document.write(html); document.close();
     });
   }
@@ -90,15 +102,16 @@
   }
   function b64(u){var s='';u=new Uint8Array(u);for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)}
   function u8(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
-  function kpOlc(k){var s=Math.max(innerWidth/234,innerHeight/454);k.style.setProperty('--s',s)}
-  var kapi=$('kapi'), kayit=null; if(kapi){kpOlc(kapi)} try{kayit=localStorage.getItem(KEY)}catch(e){}
-  if(kayit&&kapi){kapi.classList.add('dur')}else if(kapi){kapi.classList.add('ac');setTimeout(function(){kapi.classList.add('son')},3000);setTimeout(function(){kapi.remove()},3500)}
-  if(kayit){ $('d').textContent='Açılıyor…'; $('f').style.visibility='hidden';
-    ac(u8(kayit)).catch(function(){ try{localStorage.removeItem(KEY)}catch(e){} if(kapi){kapi.classList.remove('dur'); kapi.classList.add('ac'); setTimeout(function(){kapi.classList.add('son')},3000); setTimeout(function(){kapi.remove()},3500)} $('f').style.visibility=''; $('d').textContent='Program güncellendi ya da şifre değişti; şifreyi yeniden girin.'; }); }
+  function formAc(m){ G.barGoster(false); hedefCiz=1; setTimeout(function(){ $('f').classList.add('on'); if(m) $('e').textContent=m; },hedefCiz&&cizP>=.99?0:1200) }
+  var kayit=null; try{kayit=localStorage.getItem(KEY)}catch(e){}
+  if(kayit){ hedefCiz=1; G.barGoster(true); ilerle(.02,'Program açılıyor');
+    ac(u8(kayit)).catch(function(){ try{localStorage.removeItem(KEY)}catch(e){} barP=0; formAc('Program güncellendi ya da şifre değişti; şifreyi yeniden girin.'); });
+  } else { G.barGoster(false); hedefCiz=1; formAc(); veri().catch(function(){}) }
   $('f').addEventListener('submit',function(ev){ ev.preventDefault(); var pw=$('p').value; if(!pw) return;
     var hat=$('r').checked; $('b').disabled=true; $('e').textContent=''; $('b').textContent='Açılıyor…';
-    turet(pw).then(function(raw){ try{sessionStorage.setItem('sb-kapi','gec')}catch(e){} return ac(raw).then(function(){ if(hat){ try{localStorage.setItem(KEY,b64(raw))}catch(e){} } }) })
-    .catch(function(err){ $('b').disabled=false; $('b').textContent='Aç';
+    turet(pw).then(function(raw){ $('f').classList.remove('on'); G.barGoster(true); ilerle(.72,'Şifre doğrulandı');
+      return ac(raw).then(function(){}).then(function(){ if(hat){ try{localStorage.setItem(KEY,b64(raw))}catch(e){} } }) })
+    .catch(function(err){ $('f').classList.add('on'); G.barGoster(false); $('b').disabled=false; $('b').textContent='Aç';
       $('e').textContent = err && err.message==='indir' ? 'Program dosyası indirilemedi. İlk açılışta internet gerekir.' : (typeof DecompressionStream==='undefined' ? 'Bu tarayıcı çok eski; iOS 16.4 ya da üstü gerekir.' : 'Şifre yanlış.'); });
   });
 })();
