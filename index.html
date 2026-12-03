@@ -41,18 +41,22 @@ window.Gravur=function(host){
 var MSG=['Kalemler yükleniyor','Ağaç rölöveleri açılıyor','Haritalar hazırlanıyor','Hakediş verileri okunuyor','Hazır'];
 function D(d,a,b,ek){return '<path class="dw" pathLength="1" data-a="'+a+'" data-b="'+b+'" d="'+d+'" '+(ek||'')+'/>'}
 function servi(x,yb,h,a,b){return D('M'+x+' '+yb+'C'+(x-h*.11)+' '+(yb-h*.4)+' '+(x-h*.06)+' '+(yb-h*.8)+' '+x+' '+(yb-h)+'C'+(x+h*.06)+' '+(yb-h*.8)+' '+(x+h*.11)+' '+(yb-h*.4)+' '+x+' '+yb+'Z',a,b,'fill="#244f3a" data-f="1"')}
+function cinar(cx,cy,r,a,b){var d='',n=11;for(var i=0;i<n;i++){var t0=i/n*Math.PI*2-Math.PI/2,t1=(i+1)/n*Math.PI*2-Math.PI/2,rr=r*(i%2?.92:1.05);var x0=cx+Math.cos(t0)*r,y0=cy+Math.sin(t0)*r*.82,x1=cx+Math.cos(t1)*r,y1=cy+Math.sin(t1)*r*.82,mx=cx+Math.cos((t0+t1)/2)*rr*1.18,my=cy+Math.sin((t0+t1)/2)*rr*.97;d+=(i?'':'M'+x0.toFixed(1)+' '+y0.toFixed(1))+'Q'+mx.toFixed(1)+' '+my.toFixed(1)+' '+x1.toFixed(1)+' '+y1.toFixed(1)}
+ return D(d+'Z',a,b,'fill="#244f3a" data-f="1"')+D('M'+cx+' '+(cy+r*.82)+'v'+(r*.9)+'M'+cx+' '+(cy+r*.5)+'l-'+(r*.35)+' -'+(r*.3)+'M'+cx+' '+(cy+r*.62)+'l'+(r*.4)+' -'+(r*.35),a+.08,b+.08)}
 var s='<svg viewBox="0 0 234 454" preserveAspectRatio="xMidYMid meet" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible" aria-hidden="true">';
-s+='<text class="yz" data-a="0" data-b=".18" x="117" y="92" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="25" font-weight="500" fill="#efe6d2">Saray Bahçeleri</text>';
-s+='<text class="yz" data-a=".04" data-b=".22" x="117" y="108" text-anchor="middle" font-size="7.5" letter-spacing="2.6" fill="#c9a961" font-family="Inter,-apple-system,sans-serif">BAKIM · 2027</text>';
-s+='<g fill="none" stroke="#c9a961" stroke-width=".9" stroke-linecap="round">';
-s+=D('M-500 205H734',0,.14);
-s+=D('M52 205V180H95V166H139V180H182V205',.04,.26)+D('M103 166a14 14 0 0 1 28 0M117 152v-7',.12,.28);
-for(var x=58;x<=176;x+=8){if(x<95||x>139){var o=(x-58)/118*.13;s+=D('M'+x+' 187v12',.17+o,.31+o)}}
-s+=D('M110 205L-20 680M124 205L254 680',.08,.36);
-s+=D('M104 222H52L28 262H96ZM130 222H182L206 262H138Z',.22,.44)+D('M92 282H22L-10 360H82ZM142 282H212L244 360H152Z',.26,.48);
-s+=D('M62 242q12-10 24 0t24 0M148 242q12-10 24 0t-24 0M40 320q16-14 32 0M162 320q16-14 32 0',.4,.58);
-s+=D('M91 300a26 7 0 1 0 52 0a26 7 0 1 0-52 0M99 300a18 4 0 1 0 36 0a18 4 0 1 0-36 0',.36,.54)+D('M117 296v-28M117 270q-14 6-18 26M117 270q14 6 18 26',.48,.64);
-[[50,240,52],[30,270,78],[10,330,112],[-12,400,150]].forEach(function(v,i){s+=servi(v[0],v[1],v[2],.3+i*.07,.52+i*.07)+servi(234-v[0],v[1],v[2],.32+i*.07,.54+i*.07)});
+s+='<text class="yz" data-a="0" data-b=".15" x="117" y="56" text-anchor="middle" font-size="7" letter-spacing="2.4" fill="#c9a961" font-family="Inter,-apple-system,sans-serif">TOPKAPI SARAYI · BÂBÜSSELÂM</text>';
+s+='<text class="yz" data-a=".02" data-b=".2" x="117" y="82" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="25" font-weight="500" fill="#efe6d2">Saray Bahçeleri</text>';
+s+='<text class="yz" data-a=".06" data-b=".24" x="117" y="98" text-anchor="middle" font-size="7.5" letter-spacing="2.6" fill="#c9a961" font-family="Inter,-apple-system,sans-serif">BAKIM · 2027</text>';
+s+='<g fill="none" stroke="#c9a961" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 18)">';
+s+=D('M-500 300H734',0,.12);
+[[66,0],[168,1]].forEach(function(v){var x=v[0],i=v[1];
+ s+=D('M'+(x-18)+' 300V190H'+(x+18)+'V300M'+(x-18)+' 230H'+(x+18)+'M'+(x-18)+' 266H'+(x+18),.05+i*.04,.28+i*.04);
+ s+=D('M'+(x-20)+' 190L'+x+' 118L'+(x+20)+' 190M'+x+' 118V104M'+(x-4)+' 108h8',.14+i*.04,.34+i*.04);
+ s+=D('M'+(x-6)+' 214v10M'+(x+6)+' 214v10M'+(x-6)+' 248v10M'+(x+6)+' 248v10',.3,.42)});
+s+=D('M84 300V212H150V300M80 212l6-8h62l6 8',.12,.34)+D('M98 300V250a19 19 0 0 1 38 0V300M117 231V300',.22,.42)+D('M104 280h8M122 280h8',.4,.5);
+s+=D('M84 226h66M90 216v10M100 216v10M110 216v10M124 216v10M134 216v10M144 216v10',.3,.46);
+s+=cinar(20,250,26,.38,.58)+cinar(214,256,22,.42,.62)+cinar(-30,232,34,.44,.66)+cinar(264,236,34,.46,.68);
+s+=D('M98 300L-10 700M136 300L244 700',.26,.5)+D('M40 340l-20 60M194 340l20 60',.5,.64);
 s+='</g><g id="gvBar" transform="translate(47 410)"><rect width="140" height="2" rx="1" fill="rgba(239,230,210,.18)"/><rect class="gvb" width="0" height="2" rx="1" fill="#c9a961"/>';
 s+='<text class="gvm" y="16" font-size="8.5" fill="#a9bfae" font-family="Inter,-apple-system,sans-serif">'+MSG[0]+'</text><text class="gvp" x="140" y="16" font-size="8.5" fill="#a9bfae" text-anchor="end" font-family="Inter,-apple-system,sans-serif">0%</text></g></svg>';
 host.insertAdjacentHTML('beforeend',s);
@@ -69,7 +73,7 @@ var api={
 return api};
 
 (function(){
-  var IT=310000, KEY='sb-anahtar', V='202612031044';
+  var IT=310000, KEY='sb-anahtar', V='202612031048';
   if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
   var $=function(i){return document.getElementById(i)};
